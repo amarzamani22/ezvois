@@ -19,7 +19,7 @@ It is a plain website: no server, no database, no AI account needed. It runs ful
 3. Open **Settings → Pages**. Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
 4. Wait a minute or two. Your site will be at `https://YOUR-USERNAME.github.io/ezvois/`.
 
-**Privacy:** the repository and site are public, so the business address and bank details are **not** in `index.html`. The first time you open the site, fill them in under **1. Your business**. They are saved only in your own browser (back them up with **Back up my data**).
+**Note:** the business details (name, licence, addresses, bank account, signature) are fixed in `index.html` and can't be edited on the page. The repository and site are public, so anyone with the link can see them.
 
 ## Writing notes
 
@@ -42,7 +42,7 @@ pasang aircond 1.5hp 1 unit 250
 
 Open `index.html` in any text editor (on GitHub: click the file, then the pencil icon).
 
-- **Business details:** the `DEF` block near the top of the `<script>`.
+- **Business details:** the `DEF` block near the top of the `<script>`. This is the only place to change them.
 - **Job phrases:** the `T` list just below it. Each entry has keyword groups (`k`), a title (`t`), English (`en`), BM (`ms`) and a default unit (`u`). Add your own jobs at the top of the list.
 - **Short forms:** the `SHORT` list (for example `lmpu: 'lampu'`).
 

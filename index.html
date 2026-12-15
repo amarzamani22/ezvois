@@ -56,23 +56,9 @@ details.card>summary::after{content:"Edit";font-size:13px;font-weight:700;color:
 
 <div class="layout">
 <div id="ed">
- <details class="card" id="bizcard">
-  <summary><h2><b>1</b>Your business</h2></summary>
-  <p class="hint">Filled in once and saved for your next invoices.</p>
-  <label class="f">Business name<input data-p="name" placeholder="e.g. Kasih Adina"></label>
-  <label class="f">Licence / registration no. <input data-p="reg" placeholder="e.g. No. Lesen: 660303"></label>
-  <label class="f">Address<textarea data-p="address" rows="4" placeholder="Business address (you can add a second address on new lines)"></textarea></label>
-  <div class="g2"><label class="f">Phone<input data-p="phone" inputmode="tel"></label><label class="f">Email<input data-p="email" type="email"></label></div>
-  <div class="g2"><label class="f">Bank<input data-p="bank" placeholder="e.g. Bank Islam"></label><label class="f">Account name<input data-p="accName"></label></div>
-  <label class="f">Account number<input data-p="accNo" inputmode="numeric"></label>
-  <div class="g2"><label class="f">Prepared by (full name)<input data-p="prepBy"></label><label class="f">Signature name<input data-p="sign" placeholder="e.g. Ahmad Zaidi"></label></div>
-  <div class="row"><span class="photo btn sm"><input type="file" accept="image/*" id="logo" aria-label="Upload logo">Upload logo</span><button class="x" id="nologo" hidden>Remove logo</button></div>
-  <div><p class="hint" style="margin-bottom:6px">Invoice colour</p><div class="sw" id="sw"></div></div>
-  <p class="status" id="psave"></p>
- </details>
 
  <section class="card">
-  <h2><b>2</b>Customer and details</h2>
+  <h2><b>1</b>Customer and details</h2>
   <div class="seg" role="group" aria-label="Document type"><button data-type="INVOICE">Invoice</button><button data-type="QUOTATION">Quotation</button></div>
   <label class="f">Bill to (name)<input data-d="client" placeholder="e.g. Messrs Fathiyah Aswani Syuhada &amp; Co"></label>
   <label class="f">Customer address<textarea data-d="clientAddr" rows="3"></textarea></label>
@@ -80,7 +66,7 @@ details.card>summary::after{content:"Edit";font-size:13px;font-weight:700;color:
  </section>
 
  <section class="card">
-  <h2><b>3</b>Work done</h2>
+  <h2><b>2</b>Work done</h2>
   <p class="hint">Write it the way you would on paper, one job per line: quantity, what was done, price. Malay, English and short forms are fine.</p>
   <textarea id="notes" rows="4" placeholder="3 set lampu kalimantang led berkembar rm95&#10;1 point wiring aircond kabel 2.5mm 240"></textarea>
   <div class="row"><button class="btn pri" id="ai">Turn notes into items</button></div>
@@ -91,7 +77,7 @@ details.card>summary::after{content:"Edit";font-size:13px;font-weight:700;color:
  </section>
 
  <section class="card">
-  <h2><b>4</b>Totals and notes</h2>
+  <h2><b>3</b>Totals and notes</h2>
   <div class="g2"><label class="f">Discount (RM)<input data-d="discount" type="number" min="0" step="0.01" inputmode="decimal"></label><label class="f">SST %<input data-d="sst" type="number" min="0" max="100" step="1" inputmode="decimal" placeholder="0 if not registered"></label></div>
   <label class="f">Notes or terms (one per line)<textarea data-d="notes" rows="3" placeholder="e.g. Payment within 14 days&#10;Warranty 3 months on workmanship"></textarea></label>
   <div><p class="hint" style="margin-bottom:6px">Descriptions in</p><div class="seg" role="group" aria-label="Description language"><button data-lang="both">English + BM</button><button data-lang="en">English</button><button data-lang="ms">BM</button></div></div>
@@ -144,14 +130,14 @@ details.card>summary::after{content:"Edit";font-size:13px;font-weight:700;color:
 <script>
 {
 /* =====================================================================
-   YOUR BUSINESS DETAILS — edit here if anything changes.
+   YOUR BUSINESS DETAILS — fixed. To change them, edit this block and push again.
    ===================================================================== */
 const DEF={
  name:'KASIH ADINA',
  reg:'(NO. LESEN : 660303)',
- address:'',   // fill in on the page (saved in your browser only)
+ address:'LOT 7, GROUND FLOOR, BLOCK J,\nSEGAMA COMPLEX KOTA KINABALU.\n\nNO 11, JALAN TTS 2/4A,\nTAMAN TASIK SEMENYIH,\n43700, SELANGOR',
  phone:'',email:'',
- bank:'',accName:'',accNo:'',   // fill in on the page (saved in your browser only)
+ bank:'Bank Islam',accName:'KASIH ADINA',accNo:'10016010112084',
  prepBy:'AHMAD ZAIDI BIN NAMYAN',sign:'Ahmad Zaidi',
  logo:'',accent:'#1B355E',lang:'both',nextNo:160
 };
@@ -204,7 +190,8 @@ const COLORS=[['#1B355E','Navy'],['#0F6B6B','Teal'],['#7A1F2B','Maroon'],['#2F5D
 const tint=h=>{const n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=x=>Math.round(x+(255-x)*0.92);return `rgb(${m(r)},${m(g)},${m(b)})`};
 const LS={get(k){try{return JSON.parse(localStorage.getItem('ezvois_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('ezvois_'+k,JSON.stringify(v));return true}catch(e){return false}}};
 
-const P={...DEF,...(LS.get('profile')||{})};
+const saved=LS.get('profile')||{};
+const P={...DEF,lang:saved.lang||DEF.lang,nextNo:Math.max(num(saved.nextNo),DEF.nextNo)};
 let history=LS.get('history')||[],lib=LS.get('lib')||{};
 const blankItem=()=>({title:'',en:'',ms:'',qty:1,unit:'',price:''});
 function freshDoc(type){return {id:'d'+Date.now().toString(36),type:type||'INVOICE',no:'',date:today(),client:'',clientAddr:'',items:[],discount:'',sst:'',notes:''}}
@@ -315,9 +302,7 @@ function fillForm(){
  document.querySelectorAll('[data-d]').forEach(el=>el.value=D[el.dataset.d]??'');
  document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===D.type));
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===(P.lang||'both')));
- $('sw').innerHTML=COLORS.map(([c,n])=>`<button type="button" style="background:${c}" aria-label="${n}" aria-pressed="${c===P.accent}" data-c="${c}"></button>`).join('');
  $('nolbl').textContent=D.type==='QUOTATION'?'Quotation no.':'Invoice no.';
- $('nologo').hidden=!P.logo;
  drawItems();draw();
 }
 function drawItems(){
@@ -335,12 +320,9 @@ document.querySelectorAll('[data-d]').forEach(el=>el.addEventListener('input',()
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-type]');if(t){D.type=t.dataset.type;fillForm();queueDoc();return}
  const l=e.target.closest('[data-lang]');if(l){P.lang=l.dataset.lang;fillForm();saveProfile();return}
- const c=e.target.closest('[data-c]');if(c){P.accent=c.dataset.c;fillForm();saveProfile();return}
  const b=e.target.closest('[data-lib]');if(b){const L=lib[b.dataset.lib];if(L){D.items=D.items.filter(i=>i.title||i.en||i.ms||num(i.price));D.items.push({title:L.title,en:L.en,ms:L.ms,qty:1,unit:L.unit,price:'',key:b.dataset.lib,matched:'saved'});drawItems();draw();queueDoc()}return}
  const h=e.target.closest('[data-open]');if(h){const x=history.find(d=>d.id===h.dataset.open);if(x){D=JSON.parse(JSON.stringify(x));fillForm();window.scrollTo({top:0,behavior:'smooth'})}}
 });
-$('logo').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const s=Math.min(1,240/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);P.logo=cv.toDataURL('image/png');URL.revokeObjectURL(u);fillForm();saveProfile()};img.src=u};
-$('nologo').onclick=()=>{P.logo='';fillForm();saveProfile()};
 $('new').onclick=()=>{D=freshDoc(D.type);D.no=nextNo();fillForm();$('notes').value='';$('aist').textContent='';$('pst').textContent=''};
 $('ai').onclick=()=>{
  const lines=$('notes').value.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -354,7 +336,7 @@ $('ai').textContent='Turn notes into items';
 
 /* ---------- saving (this browser) ---------- */
 let dT;
-function saveProfile(){$('psave').textContent=LS.set('profile',P)?'Saved in this browser.':'Couldn’t save (browser storage is off).'}
+function saveProfile(){LS.set('profile',{lang:P.lang,nextNo:P.nextNo})}
 function queueDoc(){clearTimeout(dT);dT=setTimeout(saveDoc,800)}
 function saveDoc(){
  const c=calc();if(!c.items.length&&!D.client)return;
@@ -373,7 +355,7 @@ $('backup').onclick=()=>{saveFile(new Blob([JSON.stringify({app:'EZvois',v:1,pro
 $('restore').onchange=async e=>{
  const f=e.target.files?.[0];e.target.value='';if(!f)return;
  try{const d=JSON.parse(await f.text());if(d.app!=='EZvois')throw 0;
-  Object.assign(P,d.profile||{});history=Array.isArray(d.history)?d.history:history;lib=d.lib&&typeof d.lib==='object'?d.lib:lib;
+  if(d.profile){if(d.profile.lang)P.lang=d.profile.lang;P.nextNo=Math.max(num(d.profile.nextNo),num(P.nextNo))}history=Array.isArray(d.history)?d.history:history;lib=d.lib&&typeof d.lib==='object'?d.lib:lib;
   LS.set('profile',P);LS.set('history',history);LS.set('lib',lib);D.no=nextNo();fillForm();drawHist();drawLib();$('bst').textContent='Backup restored.'}
  catch(err){$('bst').textContent='That file isn’t an EZvois backup.'}
 };
@@ -407,7 +389,6 @@ $('pdf').onclick=async()=>{
 
 /* ---------- start ---------- */
 D.no=nextNo();
-$('bizcard').open=!(P.address&&P.accNo);
 fillForm();drawHist();drawLib();
 }
 </script>
